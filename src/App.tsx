@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Bug,
   BriefcaseBusiness,
   Check,
   Code2,
@@ -12,10 +13,44 @@ import {
   Mail,
   Menu,
   MonitorSmartphone,
+  Moon,
   Send,
-  Sparkles,
+  Sun,
+  type LucideIcon,
   X
 } from 'lucide-react';
+import {
+  siBootstrap,
+  siCss,
+  siExpress,
+  siFigma,
+  siGit,
+  siGithub,
+  siHtml5,
+  siJavascript,
+  siLaravel,
+  siMongodb,
+  siMysql,
+  siNetlify,
+  siNextdotjs,
+  siNodedotjs,
+  siPython,
+  siReact,
+  siTypescript,
+  siVercel
+} from 'simple-icons';
+
+type SkillLogo = {
+  title: string;
+  hex: string;
+  path: string;
+};
+
+type SkillItem = {
+  name: string;
+  logos?: SkillLogo[];
+  icon?: LucideIcon;
+};
 
 type Project = {
   slug: string;
@@ -34,6 +69,35 @@ type Project = {
 };
 
 const projects: Project[] = [
+  {
+    slug: 'mednexa',
+    name: 'Mednexa',
+    category: 'Healthcare discovery & appointment platform',
+    summary:
+      'A healthcare platform where patients can discover specialists, compare profiles and appointment details, book visits, manage appointments, and track payments. Providers can manage availability, while administrators review listings and transactions.',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'MongoDB Atlas',
+      'Google OAuth',
+      'Stripe Checkout',
+      'ImgBB',
+      'SMTP'
+    ],
+    live: 'https://client-five-black-11.vercel.app/',
+    github: 'https://github.com/Habiba22Akter/Mednexa',
+    image: '/projects/Mednexa.png',
+    challenge:
+      'Connecting specialist discovery, patient bookings, provider availability, payment tracking, and administration in one multi-role platform.',
+    improvements:
+      'Continue refining specialist discovery, appointment management, and care-journey tools as the platform grows.',
+    theme: 'mint',
+    mark: 'MN'
+  },
   {
     slug: 'geargrid',
     name: 'GearGrid',
@@ -125,33 +189,40 @@ const skills = [
   {
     title: 'Frontend',
     items: [
-      { name: 'HTML5', level: 90 },
-      { name: 'CSS3', level: 86 },
-      { name: 'JavaScript', level: 78 },
-      { name: 'React', level: 76 },
-      { name: 'Next.js', level: 68 },
-      { name: 'TypeScript', level: 60 }
+      { name: 'HTML5', logos: [siHtml5] },
+      { name: 'CSS3', logos: [siCss] },
+      { name: 'Bootstrap', logos: [siBootstrap] },
+      { name: 'JavaScript', logos: [siJavascript] },
+      { name: 'React', logos: [siReact] },
+      { name: 'Next.js', logos: [siNextdotjs] },
+      { name: 'TypeScript', logos: [siTypescript] }
     ]
   },
   {
     title: 'Backend & Data',
     items: [
-      { name: 'REST API integration', level: 72 },
-      { name: 'MySQL', level: 60 },
-      { name: 'Laravel', level: 55 },
-      { name: 'Python / ML basics', level: 58 }
+      { name: 'Node.js', logos: [siNodedotjs] },
+      { name: 'Express.js', logos: [siExpress] },
+      { name: 'MongoDB', logos: [siMongodb] },
+      { name: 'REST API integration', icon: Code2 },
+      { name: 'MySQL', logos: [siMysql] },
+      { name: 'Laravel', logos: [siLaravel] },
+      { name: 'Python / ML basics', logos: [siPython] }
     ]
   },
   {
     title: 'Tools & Workflow',
     items: [
-      { name: 'Git & GitHub', level: 72 },
-      { name: 'Responsive UI', level: 85 },
-      { name: 'Debugging', level: 70 },
-      { name: 'Figma / UI handoff', level: 55 }
+      { name: 'Git', logos: [siGit] },
+      { name: 'GitHub', logos: [siGithub] },
+      { name: 'Responsive UI', icon: MonitorSmartphone },
+      { name: 'Debugging', icon: Bug },
+      { name: 'Figma / UI handoff', logos: [siFigma] },
+      { name: 'Vercel', logos: [siVercel] },
+      { name: 'Netlify', logos: [siNetlify] }
     ]
   }
-];
+] satisfies { title: string; items: SkillItem[] }[];
 
 const social = {
   github: 'https://github.com/Habiba22Akter',
@@ -161,7 +232,24 @@ const social = {
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(
+    () => window.localStorage.getItem('habiba-portfolio-theme') === 'dark'
+  );
   const location = useLocation();
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+  }, [darkMode]);
+
+  const toggleTheme = () => {
+    const nextDarkMode = !darkMode;
+    window.localStorage.setItem(
+      'habiba-portfolio-theme',
+      nextDarkMode ? 'dark' : 'light'
+    );
+    document.documentElement.dataset.theme = nextDarkMode ? 'dark' : 'light';
+    setDarkMode(nextDarkMode);
+  };
 
   const links = [
     { label: 'Home', href: '/#home' },
@@ -180,10 +268,7 @@ function Navbar() {
           to="/#home"
           onClick={() => setOpen(false)}
         >
-          <span className="brand-mark">H</span>
-          <span>
-            habiba<span className="brand-dot">.</span>
-          </span>
+          Habiba<span className="brand-dot">.</span>
         </Link>
 
         <button
@@ -207,13 +292,25 @@ function Navbar() {
               {link.label}
             </a>
           ))}
+        </div>
 
+        <div className="nav-actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={darkMode}
+            title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            onClick={toggleTheme}
+          >
+            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
           <a
             className="nav-cta"
             href="/#contact"
             onClick={() => setOpen(false)}
           >
-            Let's talk <ArrowUpRight size={15} />
+            Hire Me
           </a>
         </div>
       </nav>
@@ -278,36 +375,38 @@ function Hero() {
     <section className="hero section" id="home">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <div className="availability">
-            <span />
-            Available for opportunities
-          </div>
-
-          <p className="hero-intro">Hello, I'm</p>
+          <p className="hero-intro">HELLO, I'M</p>
           <h1>
-            Habiba Akter<span className="blue-dot">.</span>
+            Habiba Akter
           </h1>
           <h2>
-            Full Stack Developer{' '}
-            <span className="muted">& Web Developer</span>
+            Full Stack Developer (MERN)
           </h2>
 
           <p className="hero-description">
-            I build clean, responsive, and user-friendly web experiences.
-            I enjoy turning ideas into practical digital products with
-            thoughtful design and maintainable code.
+            A B.Sc. Engineering graduate in Information and Communication
+            Engineering, passionate about building modern, responsive and
+            user-friendly web applications.
           </p>
 
           <div className="hero-actions">
+            <a className="button button-primary" href="#projects">
+              Explore Projects <ArrowRight size={17} />
+            </a>
             <a
-              className="button button-primary"
+              className="button button-navy"
+              href="/Habiba Akter Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View Resume <ArrowUpRight size={17} />
+            </a>
+            <a
+              className="button button-secondary"
               href="/Habiba Akter Resume.pdf"
               download
             >
               Download Resume <ArrowDown size={17} />
-            </a>
-            <a className="button button-secondary" href="#projects">
-              Explore Projects <ArrowRight size={17} />
             </a>
           </div>
 
@@ -319,56 +418,9 @@ function Hero() {
 
         <div className="hero-visual">
           <div className="visual-glow" />
-
-          <div className="profile-frame">
-            <div className="profile-top">
-              <span />
-              <span />
-              <span />
-              <p>HELLO, WORLD!</p>
-            </div>
-
-            <div className="profile-placeholder">
-              <img
-                src="/profile.jpg"
-                alt="Habiba Akter"
-                className="profile-photo"
-              />
-            </div>
-
-            <div className="profile-caption">
-              <div>
-                <strong>Habiba Akter</strong>
-                <span>Full Stack Developer</span>
-              </div>
-              <div className="caption-icon">
-                <Code2 size={21} />
-              </div>
-            </div>
+          <div className="hero-portrait">
+            <img src="/profile.jpg" alt="Habiba Akter" />
           </div>
-
-          <div className="floating-card floating-code">
-            <span className="float-icon">
-              <Code2 size={17} />
-            </span>
-            <div>
-              <strong>Clean code</strong>
-              <small>Built with care</small>
-            </div>
-          </div>
-
-          <div className="floating-card floating-responsive">
-            <span className="float-icon green">
-              <MonitorSmartphone size={17} />
-            </span>
-            <div>
-              <strong>Responsive</strong>
-              <small>Every screen</small>
-            </div>
-          </div>
-
-          <div className="decor-dot dot-one" />
-          <div className="decor-dot dot-two" />
         </div>
       </div>
 
@@ -384,51 +436,34 @@ function About() {
   return (
     <section className="section section-soft" id="about">
       <div className="container about-grid">
-        <div className="about-visual">
-          <div className="about-shape">
-            <div className="about-initials">
-              HA<span>.</span>
-            </div>
-            <div className="about-sticker">
-              <Sparkles size={17} /> Always learning
-            </div>
-          </div>
-
-          <div className="experience-note">
-            <strong>Curious by nature.</strong>
-            <span>Developer by choice.</span>
-          </div>
-        </div>
-
-        <div className="about-copy">
+        <div className="about-heading">
           <SectionHeading
             eyebrow="A little about me"
             title="Building with curiosity & purpose."
           />
+        </div>
 
+        <div className="about-copy">
           <p>
-            I'm Habiba Akter, a B.Sc. Engineering graduate in
-            Information and Communication Engineering (ICE) from
-            Noakhali Science and Technology University (NSTU).
-            I enjoy building modern, responsive, and user-friendly
-            web applications and turning ideas into practical
-            digital solutions.
+            I'm Habiba Akter, a B.Sc. Engineering graduate in Information
+            and Communication Engineering from Noakhali Science and
+            Technology University. I enjoy turning ideas into modern,
+            responsive web applications with thoughtful design and
+            maintainable code.
           </p>
 
           <p>
-            My interests include full-stack web development,
-            frontend engineering, backend development, and exploring
-            new technologies. I enjoy working with React, Next.js,
-            TypeScript, Node.js, Express.js, and databases to build
-            meaningful digital products.
+            My work and interests span frontend and full-stack development.
+            I build with React, Next.js, TypeScript, Node.js, Express.js, and
+            databases, and enjoy learning new tools and solving practical
+            problems along the way.
           </p>
 
           <p>
-            I also have an academic background in data analysis and
-            machine learning through my undergraduate thesis research.
-            I value continuous learning, problem-solving, teamwork,
-            and collaboration, and I'm eager to grow as a software
-            developer.
+            My undergraduate thesis also introduced me to data analysis and
+            machine learning. I value continuous learning, teamwork, and
+            collaboration, and I'm eager to grow as a developer while
+            contributing to useful digital products.
           </p>
 
           <div className="about-points">
@@ -471,25 +506,39 @@ function Skills() {
                 <h3>{group.title}</h3>
               </div>
 
-              {group.items.map(skill => (
-                <div className="skill-row" key={skill.name}>
-                  <div className="skill-label">
-                    <span>{skill.name}</span>
-                    <span>{skill.level}%</span>
-                  </div>
-                  <div className="skill-track">
-                    <span style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
+              <div className="skill-list">
+                {group.items.map(skill => {
+                  const Icon = skill.icon;
+
+                  return (
+                    <div className="skill-item" key={skill.name}>
+                      <span
+                        className={`skill-logo ${
+                          skill.logos && skill.logos.length > 1
+                            ? 'skill-logo-multiple'
+                            : ''
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {skill.logos?.map(logo => (
+                          <svg
+                            key={logo.title}
+                            viewBox="0 0 24 24"
+                            style={{ color: `#${logo.hex}` }}
+                          >
+                            <path fill="currentColor" d={logo.path} />
+                          </svg>
+                        ))}
+                        {Icon && <Icon size={23} />}
+                      </span>
+                      <span>{skill.name}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </article>
           ))}
         </div>
-
-        <p className="skills-note">
-          Skill levels are approximate self-assessments and will grow
-          with hands-on experience.
-        </p>
       </div>
     </section>
   );
@@ -522,11 +571,10 @@ function Education() {
             </p>
 
             <p>
-              Successfully completed my undergraduate degree in
-              Information and Communication Engineering. Developed
-              a foundation in computing, communication systems,
-              software development, and machine learning through
-              academic coursework and research.
+              Completed my B.Sc. in Information and Communication
+              Engineering. My studies gave me a strong foundation in
+              computing, communication systems, software development,
+              and machine learning through coursework and research.
             </p>
 
             <span className="timeline-tag">
@@ -682,10 +730,7 @@ function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <Link className="brand" to="/#home">
-          <span className="brand-mark">H</span>
-          <span>
-            habiba<span className="brand-dot">.</span>
-          </span>
+          Habiba<span className="brand-dot">.</span>
         </Link>
 
         <span>Designed & built with care by Habiba Akter.</span>
