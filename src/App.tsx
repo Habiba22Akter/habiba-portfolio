@@ -395,7 +395,7 @@ function Hero() {
             </a>
             <a
               className="button button-navy"
-              href="/Habiba Akter Resume.pdf"
+              href="/Full%20Stack%20Dev(MERN)_Habiba_Akter_Resume.pdf"
               target="_blank"
               rel="noreferrer"
             >
@@ -403,8 +403,8 @@ function Hero() {
             </a>
             <a
               className="button button-secondary"
-              href="/Habiba Akter Resume.pdf"
-              download
+              href="/Full%20Stack%20Dev(MERN)_Habiba_Akter_Resume.pdf"
+              download="Full Stack Dev(MERN)_Habiba_Akter_Resume.pdf"
             >
               Download Resume <ArrowDown size={17} />
             </a>
